@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ArchDaily</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            width: 100%;
+            height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        body {
+            background: white;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: white;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2C2C2A 0%, #444441 100%);
+            color: white;
+            padding: 32px 20px 24px;
+            text-align: center;
+        }
+        
+        .header-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+        
+        .header-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .header-subtitle {
+            font-size: 13px;
+            color: rgba(255,255,255,0.8);
+            margin: 8px 0 0 0;
+        }
+        
+        .content {
+            flex: 1;
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+            width: 100%;
+            overflow-y: auto;
+        }
+        
+        .message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+        
+        .message.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+        
+        .message.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .card {
+            background: white;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border: 1px solid #e5e7eb;
+        }
+        
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            display: block;
+        }
+        
+        .status-text {
+            font-weight: 600;
+            color: #059669;
+            font-size: 12px;
+        }
+        
+        .status-desc {
+            font-size: 13px;
+            color: #666;
+            margin: 0;
+        }
+        
+        .news-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0 0 12px 0;
+        }
+        
+        .news-item {
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .news-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .news-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .news-heading {
+            font-size: 13px;
+            font-weight: 600;
+            margin: 0 0 4px 0;
+        }
+        
+        .news-desc {
+            font-size: 12px;
+            color: #666;
+            margin: 0;
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+        
+        .form-input, .form-select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+            background: white;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .checkbox-label input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        
+        .button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        
+        .button-primary {
+            background: #2C2C2A;
+            color: white;
+        }
+        
+        .button-primary:active {
+            opacity: 0.8;
+        }
+        
+        .button-success {
+            background: #84cc16;
+            color: white;
+        }
+        
+        .button-success:active {
+            opacity: 0.8;
+        }
+        
+        .button-secondary {
+            background: #e5e7eb;
+            color: #1f2937;
+            margin-top: 8px;
+        }
+        
+        .button-secondary:active {
+            opacity: 0.8;
+        }
+        
+        .button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-icon">🏢</div>
+            <h1 class="header-title">ArchDaily</h1>
+            <p class="header-subtitle">최신 건축 소식을 받아보세요</p>
+        </div>
+        
+        <div class="content">
+            <div id="message" class="message hidden"></div>
+            
+            <!-- 홈 화면 -->
+            <div id="homeScreen">
+                <div class="card">
+                    <div class="status-badge">
+                        <span class="status-dot"></span>
+                        <span class="status-text">구독 중</span>
+                    </div>
+                    <p class="status-desc">매일 오전 8시, 오후 6시에 뉴스 전달</p>
+                </div>
+                
+                <div class="card">
+                    <h3 class="news-title">📰 최신 뉴스</h3>
+                    
+                    <div class="news-item">
+                        <div class="news-icon">🏢</div>
+                        <p class="news-heading">서울 신축 랜드마크 건물 완공</p>
+                        <p class="news-desc">첨단 기술과 친환경 설계가 결합된 신축 건물</p>
+                    </div>
+                    
+                    <div class="news-item">
+                        <div class="news-icon">🌱</div>
+                        <p class="news-heading">탄소 중립 건축의 새로운 기준</p>
+                        <p class="news-desc">2024년 지속 가능 건축 설계의 최신 트렌드</p>
+                    </div>
+                    
+                    <div class="news-item">
+                        <div class="news-icon">🏙️</div>
+                        <p class="news-heading">도시 재생 프로젝트 진행 현황</p>
+                        <p class="news-desc">구도심 재개발을 통한 도시 활성화 사례</p>
+                    </div>
+                </div>
+                
+                <button class="button button-primary" onclick="showSettingsScreen()">⚙️ 구독 설정</button>
+            </div>
+            
+            <!-- 설정 화면 -->
+            <div id="settingsScreen" class="hidden">
+                <div class="card">
+                    <div class="form-group">
+                        <label class="form-label">이메일 주소</label>
+                        <input type="email" id="emailInput" class="form-input" placeholder="your@email.com" value="yoonhachoi071018@gmail.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">구독 빈도</label>
+                        <select id="frequencySelect" class="form-select">
+                            <option value="twice">하루 2번 (오전 8시, 오후 6시)</option>
+                            <option value="once">하루 1번 (오후 6시)</option>
+                            <option value="weekly">주 1회 (금요일 오전 8시)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">관심 카테고리</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="cat1" checked>
+                                현대 건축
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="cat2" checked>
+                                지속 가능 설계
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="cat3" checked>
+                                도시 계획
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="cat4">
+                                인테리어 디자인
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="saveBtn" class="button button-success" onclick="saveSettings()">✓ 설정 저장</button>
+                <button class="button button-secondary" onclick="showHomeScreen()">취소</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const API_URL = 'https://archdaily-production.up.railway.app';
+        
+        function showMessage(text, isError = false) {
+            const msgEl = document.getElementById('message');
+            msgEl.textContent = text;
+            msgEl.className = 'message ' + (isError ? 'error' : 'success');
+            msgEl.classList.remove('hidden');
+            
+            setTimeout(() => {
+                msgEl.classList.add('hidden');
+            }, 3000);
+        }
+        
+        function showHomeScreen() {
+            document.getElementById('homeScreen').classList.remove('hidden');
+            document.getElementById('settingsScreen').classList.add('hidden');
+        }
+        
+        function showSettingsScreen() {
+            document.getElementById('homeScreen').classList.add('hidden');
+            document.getElementById('settingsScreen').classList.remove('hidden');
+        }
+        
+        async function saveSettings() {
+            const email = document.getElementById('emailInput').value;
+            const frequency = document.getElementById('frequencySelect').value;
+            
+            const categories = [];
+            if (document.getElementById('cat1').checked) categories.push('현대 건축');
+            if (document.getElementById('cat2').checked) categories.push('지속 가능 설계');
+            if (document.getElementById('cat3').checked) categories.push('도시 계획');
+            if (document.getElementById('cat4').checked) categories.push('인테리어 디자인');
+            
+            if (!email) {
+                showMessage('이메일을 입력해주세요!', true);
+                return;
+            }
+            
+            if (categories.length === 0) {
+                showMessage('최소 1개의 카테고리를 선택해주세요!', true);
+                return;
+            }
+            
+            document.getElementById('saveBtn').disabled = true;
+            document.getElementById('saveBtn').textContent = '저장 중...';
+            
+            try {
+                const response = await fetch(`${API_URL}/api/subscribe`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email,
+                        frequency,
+                        categories
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showMessage('✅ 구독이 완료되었습니다! 이메일을 확인해주세요.');
+                    setTimeout(() => {
+                        showHomeScreen();
+                    }, 2000);
+                } else {
+                    showMessage('❌ ' + (data.message || '오류가 발생했습니다.'), true);
+                }
+            } catch (error) {
+                showMessage('❌ 서버 연결 오류: ' + error.message, true);
+            } finally {
+                document.getElementById('saveBtn').disabled = false;
+                document.getElementById('saveBtn').textContent = '✓ 설정 저장';
+            }
+        }
+        
+        // 초기 로드
+        showHomeScreen();
+    </script>
+</body>
+</html>
